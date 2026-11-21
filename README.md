@@ -25,7 +25,7 @@ What's new: see the top of the [live page](https://taosecurity.github.io/starfie
 
 ## Words used here
 
-- **Plugin:** a mod's data file (`.esm`, `.esp` or `.esl`). It adds or changes records in the game.
+- **Plugin:** a mod's data file (`.esm`, plus `.esp` while a mod is being made in the Creation Kit). It adds or changes records in the game. Starfield doesn't use `.esl` files: a light or medium plugin is an `.esm` with a flag set inside it.
 - **Master:** a plugin that another plugin needs loaded before it. Starfield.esm is the master of nearly every mod.
 - **Record:** one thing in a plugin, such as a weapon, a quest, a location or a setting.
 - **Record type:** the four-letter code at the start of a record, such as `WEAP` for a weapon or `QUST` for a quest.
