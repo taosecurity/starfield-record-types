@@ -1,0 +1,22 @@
+{
+"game_version": "1.16.244.0",
+"generated": "2026-12-05",
+"source": "https://taosecurity.github.io/starfield-record-types/",
+"fields": {
+ "code": "The record type's four-letter code.",
+ "name": "The record type's name as xEdit spells it. It is empty when xEdit has no name.",
+ "description": "A short explanation of what the record type is.",
+ "records": "How many records of this type the official add-on plugins hold in all.",
+ "found_in": "The plugins that hold the type, each with its record count.",
+ "sample_editor_id": "One example Editor ID of a record of this type. It is empty when the records have no Editor IDs.",
+ "not_sure": "True when the explanation is our best guess and may be wrong."
+},
+"rows": [
+{"code":"GPOF","name":"Gameplay Option","description":"One setting in the Gameplay Options menu, such as ammo weight or aim assistance, and the value it changes. Mods add their own options the same way.","records":31,"found_in":["SFBGS007.esm (Bethesda add-on): 18","SFBGS00D.esm (Bethesda add-on): 12","SFBGS050.esm (Bethesda add-on): 1"],"sample_editor_id":"PEO_GPO_AmmoWeight","not_sure":false},
+{"code":"GPOG","name":"Gameplay Options Group","description":"A group of Gameplay Options: one heading or page in that menu that holds options (GPOF) or other groups.","records":4,"found_in":["SFBGS007.esm (Bethesda add-on): 2","SFBGS00D.esm (Bethesda add-on): 1","SFBGS050.esm (Bethesda add-on): 1"],"sample_editor_id":"GPO_Main","not_sure":false},
+{"code":"GWED","name":"","description":"Not sure. Gravitational effect data: one record, probably the settings for a gravity effect. xEdit has no name for this type yet.","records":1,"found_in":["SFBGS00D.esm (Bethesda add-on): 1"],"sample_editor_id":"GravitationalEffectData","not_sure":true},
+{"code":"PERS","name":"","description":"Not sure. One record with no editor ID in each ship blueprint file. xEdit calls the type \"Unknown\".","records":2,"found_in":["BlueprintShips-SFBGS050.esm (ship blueprints): 1","BlueprintShips-Starfield.esm (ship blueprints): 1"],"sample_editor_id":"","not_sure":true},
+{"code":"RELA","name":"Relationship","description":"A relationship between two NPCs (friend, rival, lover and so on), which shapes how they treat each other. Older Bethesda games have many; Starfield's only one is a Trackers Alliance pair.","records":1,"found_in":["sfta04.esm (Trackers Alliance): 1"],"sample_editor_id":"SFTA04_BookerandCeliaRelationship","not_sure":false},
+{"code":"SCCO","name":"Scene Collection","description":"Not sure. A scene collection: a set of dialogue scenes grouped together. One record, in Shattered Space.","records":1,"found_in":["ShatteredSpace.esm (Shattered Space expansion): 1"],"sample_editor_id":"SFBGS001_MQ04_1000_Bianca_SC_SceneCollection","not_sure":true}
+]
+}

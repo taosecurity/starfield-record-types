@@ -1,0 +1,7 @@
+code,name,description,records,found_in,sample_editor_id,not_sure
+GPOF,Gameplay Option,"One setting in the Gameplay Options menu, such as ammo weight or aim assistance, and the value it changes. Mods add their own options the same way.",31,SFBGS007.esm (Bethesda add-on): 18; SFBGS00D.esm (Bethesda add-on): 12; SFBGS050.esm (Bethesda add-on): 1,PEO_GPO_AmmoWeight,false
+GPOG,Gameplay Options Group,A group of Gameplay Options: one heading or page in that menu that holds options (GPOF) or other groups.,4,SFBGS007.esm (Bethesda add-on): 2; SFBGS00D.esm (Bethesda add-on): 1; SFBGS050.esm (Bethesda add-on): 1,GPO_Main,false
+GWED,,"Not sure. Gravitational effect data: one record, probably the settings for a gravity effect. xEdit has no name for this type yet.",1,SFBGS00D.esm (Bethesda add-on): 1,GravitationalEffectData,true
+PERS,,"Not sure. One record with no editor ID in each ship blueprint file. xEdit calls the type ""Unknown"".",2,BlueprintShips-SFBGS050.esm (ship blueprints): 1; BlueprintShips-Starfield.esm (ship blueprints): 1,,true
+RELA,Relationship,"A relationship between two NPCs (friend, rival, lover and so on), which shapes how they treat each other. Older Bethesda games have many; Starfield's only one is a Trackers Alliance pair.",1,sfta04.esm (Trackers Alliance): 1,SFTA04_BookerandCeliaRelationship,false
+SCCO,Scene Collection,"Not sure. A scene collection: a set of dialogue scenes grouped together. One record, in Shattered Space.",1,ShatteredSpace.esm (Shattered Space expansion): 1,SFBGS001_MQ04_1000_Bianca_SC_SceneCollection,true
