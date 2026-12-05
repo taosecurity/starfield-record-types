@@ -12,7 +12,11 @@ The data was read from Starfield game version 1.16.244.0.
 - `addon-record-types.json` and `addon-record-types.csv` hold the record types only the official add-ons use (6 rows).
 - `field-codes.json` and `field-codes.csv` hold the codes on the page that are not record types (33 rows).
 
-The JSON files are one object with the keys `game_version`, `generated` (the date the files were made), `source` (the page address), `fields` (a one-sentence description of every field) and `rows` (the list of records). The CSV files hold the same rows in UTF-8 with a header row. Where a field is a list, the CSV joins its values with a semicolon and a space (`; `).
+Each JSON file is one object with the keys `game_version`, `generated` (the date the files were made), `source` (the page address), `fields` (a one-sentence description of every field) and `rows` (the list of records). Each CSV file holds the same rows in UTF-8 with a header row.
+
+Where a field is a list, the JSON file holds a real list. The CSV file joins the values with a semicolon and a space (`; `), and splitting the cell on that text recovers the list.
+
+Yes-or-no fields appear as `true` or `false` in the JSON files and as the text `true` or `false` in the CSV files. A value that does not apply appears as an empty string (or an empty list) in the JSON files and as an empty cell in the CSV files.
 
 ## Every record type in Starfield.esm
 
@@ -31,7 +35,7 @@ Each row is one record type that Starfield.esm uses. The rows are sorted by code
 
 ## The record types only the official add-ons use
 
-Starfield.esm does not use these types, but the official add-on plugins do. In the JSON file, `found_in` is a list. In the CSV file its values are joined with a semicolon and a space.
+Starfield.esm does not use these types, but the official add-on plugins do.
 
 | Field | Meaning |
 | --- | --- |
@@ -45,7 +49,7 @@ Starfield.esm does not use these types, but the official add-on plugins do. In t
 
 ## The codes on the page that are not record types
 
-These are the codes for the parts inside records, such as subrecords and flags. Each row is one code. In the JSON file, `used_in_record_types` is a list. In the CSV file its values are joined with a semicolon and a space.
+These are the codes for the parts inside records, such as subrecords and flags. Each row is one code.
 
 | Field | Meaning |
 | --- | --- |
@@ -62,4 +66,4 @@ Only record type codes, names, counts and example Editor IDs are included. No ga
 
 ## License
 
-These files are released under the MIT License, the same license as the rest of this repository (see the LICENSE file in the repository root).
+The data is released under the MIT License. The full text is in the LICENSE file at https://github.com/taosecurity/starfield-record-types/blob/main/LICENSE.
