@@ -2,228 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Starfield Record Types</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Every record type in Starfield.esm explained in plain words, with counts and real editor IDs.">
-<style>
-/* House style (2026-11-29): theme, 240px menu, panels, What's new, footer, phone layout. */
-:root {
-  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
-  --accent-soft: #e6ebfb; --mark: #fff1a8; --warn: #8a5a00; --warn-soft: #fff4d6; 
-  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
-  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
-  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%; --tint-dot-l: 72%;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
-  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
-  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; --tint-dot-l: 62%;
-  --accent-soft: #232b45; --mark: #5a4b12; --warn: #f0c56a; --warn-soft: #3a2f12; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
-  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
-  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; --tint-dot-l: 62%;
-  --accent-soft: #232b45; --mark: #5a4b12; --warn: #f0c56a; --warn-soft: #3a2f12; color-scheme: dark }
-* { box-sizing: border-box; }
-html { background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-a { color: var(--accent); }
-/* "header, section { display: grid }" beats the hidden attribute: keep this on any page that filters */
-[hidden] { display: none !important; }
-h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
-h1 { font-size: 26px; font-weight: 650; }
-h2 { font-size: 21px; font-weight: 650; line-height: 1.3; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-h2 small { font: 13px var(--mono); color: var(--muted); font-weight: 400; }
-p { margin: 0; }
-li::marker { color: var(--muted); }
-.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
-.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
-  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
-.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
-.toc li.gap { margin-top: 10px; }
-.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--side-muted); line-height: 1.3; }
-.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
-  text-decoration: none; font-size: 14px; line-height: 1.3; }
-.toc a .lbl { display: flex; align-items: center; gap: 8px; color: inherit; font: inherit; }
-.toc a.none { opacity: .45; }
-.toc a span { color: var(--side-muted); font: 12px var(--mono); font-variant-numeric: tabular-nums; }
-.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
-.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
-.toc a.active:hover { background: rgba(255,255,255,.18); }
-.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
-.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
-main { max-width: 100rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; min-width: 0;
-  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 76px; }
-header p { color: var(--muted); }
-.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
-.lede { font-size: 16px; color: var(--muted); }
-.byline { font-size: 14px; color: var(--muted); }
-section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
-  border-radius: 14px; padding: 16px 18px 18px; }
-section.cat > h2 { padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
-section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
-section.cat .frame { border-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
-section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
-section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
-section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
-section.cat .kind code { background: var(--panel2); }
-section.news { --h: 25; }
-/* Richard is modding panel: hue 350, with a brighter rose in the dark theme. */
-section.mods { --h: 350; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
-  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
-:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
-.fold { min-width: 0; }
-.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
-  border-radius: 6px; padding: 2px 4px 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
-.fold > summary::-webkit-details-marker { display: none; }
-.fold > summary::before { content: "\25BE"; color: var(--muted); display: inline-block; transition: transform .15s; }
-.fold:not([open]) > summary::before { transform: rotate(-90deg); }
-.fold:not([open]) > summary { margin-bottom: 0; }
-.fold > summary:focus-visible { outline: 2px solid var(--accent); }
-.ovhint { font-size: 12.5px; font-weight: 400; color: var(--muted); }
-.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 12px; }
-.kind { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 8px; align-content: start; }
-.kind[style*="--h"] { border-top: 5px solid hsl(var(--h) 65% var(--tint-dot-l)); }
-.kind h3 { font-size: 15px; font-weight: 650; }
-.kind p, .kind li { font-size: 14px; color: var(--muted); }
-.kind ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
-.kind strong { color: var(--fg); }
-.big { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-section.cat ul.big { padding: 0; gap: 4px; }
-.big li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) 6.5rem; gap: 8px; align-items: center; font-size: 14px; }
-.big .bar-o { height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; }
-.big .bar-i { display: block; height: 100%; background: var(--accent); border-radius: 4px; min-width: 2px; }
-.big .n { font: 13px var(--mono); text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
-code, kbd { font: 13px var(--mono); background: var(--panel2); padding: 1px 4px; border-radius: 4px; }
-.bar { --h: 202; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
-  background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
-  border-top: 5px solid hsl(var(--h) 65% var(--tint-dot-l)); border-radius: 12px; padding: 12px 14px;
-  box-shadow: 0 6px 16px -10px rgba(0,0,0,.45);
-  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
-.bar input[type=search] { flex: 1 1 18rem; min-width: 0; font: 15px var(--body); color: var(--fg); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
-.bar input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
-/* search box + Clear button stay on one line, the button right of the box */
-.bar .qwrap { flex: 1 1 18rem; min-width: 0; display: flex; gap: 8px; align-items: stretch; }
-.bar .qwrap input[type=search] { flex: 1 1 auto; min-width: 0; }
-.bar button.qclear { flex: 0 0 auto; font: 600 14px var(--body); color: var(--fg); background: var(--surface);
-  border: 2px solid hsl(var(--h) 60% var(--tint-dot-l)); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
-.bar button.qclear:hover { background: var(--accent-soft); }
-.bar button.qclear:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
-.bar label { font-size: 14px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
-.count { font: 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-.frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-table { border-collapse: collapse; width: 100%; min-width: 760px; table-layout: fixed; font-size: 14px; }
-col.c-code { width: 8%; } col.c-name { width: 17%; } col.c-what { width: 46%; } col.c-n { width: 9%; } col.c-eg { width: 20%; }
-th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-th { font-weight: 600; font-size: 13px; background: var(--panel2); }
-th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 13px; }
-tr:last-child td { border-bottom: 0; }
-td.code { font: 600 14px var(--mono); }
-td.eg { font: 12.5px var(--mono); color: var(--muted); }
-td.eg em { font-family: var(--body); }
-.where { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
-.tag { display: inline-block; font: 11px var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
-  border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; vertical-align: 1px; }
-.tag.unsure { color: var(--warn); border-color: var(--warn-soft); background: var(--warn-soft); }
-.tag.inside { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
-mark { background: var(--mark); color: inherit; border-radius: 2px; }
-table.cmds { min-width: 680px; }
-table.fields { min-width: 640px; } col.f-code { width: 16%; } col.f-what { width: 54%; } col.f-in { width: 30%; }
-tr.fgroup th { background: var(--accent-soft); font-size: 13px; }
-col.k-type { width: 18%; } col.k-cmd { width: 40%; } col.k-eg { width: 18%; } col.k-note { width: 24%; }
-.cmdlist { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-.cmdlist a, .cmdlist code { font: 13px var(--mono); }
-.typelist { display: flex; flex-wrap: wrap; gap: 2px 8px; font: 600 13px var(--mono); }
-.typelist a { text-decoration: none; }
-footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
-@media (max-width: 860px) {
-  .layout { display: block; }
-  .toc { position: static; height: auto; padding: 14px 16px; }
-  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
-  .toc li.gap { margin-top: 0; }
-  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
-  h1 { font-size: 28px; }
-  section.cat { padding: 14px 12px 16px; }
-}
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-</style>
+<link rel="canonical" href="https://taosecurity.github.io/starfield-record-types/index.html">
+<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/kit.bca1a2c808.css">
+<link rel="stylesheet" href="assets/rt.4aa9590b8e.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Sections" data-spy="a.sec" data-spy-line="100"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
   <li><a class="sec" href="#top">Top</a></li>
-  <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
-  <li><a class="sec edge" style="--h: 170" href="#basics">Plugin basics</a></li>
-  <li><a class="sec edge" style="--h: 215" href="#glance">At a glance</a></li>
-  <li class="gap"><a class="sec edge" style="--h: 45" href="#popular"><b class="lbl">Popular record types</b> <span>33</span></a></li>
-  <li><a class="sec edge" style="--h: 182" href="#characters"><b class="lbl">Characters &amp; AI</b> <span>27</span></a></li>
-  <li><a class="sec edge" style="--h: 320" href="#items"><b class="lbl">Items</b> <span>27</span></a></li>
-  <li><a class="sec edge" style="--h: 98" href="#quests"><b class="lbl">Quests &amp; dialogue</b> <span>11</span></a></li>
-  <li><a class="sec edge" style="--h: 235" href="#world"><b class="lbl">World &amp; cells</b> <span>28</span></a></li>
-  <li><a class="sec edge" style="--h: 12" href="#space"><b class="lbl">Space &amp; planets</b> <span>27</span></a></li>
-  <li><a class="sec edge" style="--h: 150" href="#outposts"><b class="lbl">Outposts &amp; ship building</b> <span>5</span></a></li>
-  <li><a class="sec edge" style="--h: 288" href="#audio"><b class="lbl">Audio</b> <span>14</span></a></li>
-  <li><a class="sec edge" style="--h: 65" href="#visuals"><b class="lbl">Visuals &amp; effects</b> <span>25</span></a></li>
-  <li><a class="sec edge" style="--h: 202" href="#settings"><b class="lbl">Settings &amp; lists</b> <span>12</span></a></li>
-  <li><a class="sec edge" style="--h: 340" href="#other"><b class="lbl">Other</b> <span>4</span></a></li>
-  <li><a class="sec edge" style="--h: 118" href="#addons"><b class="lbl">Only in add-ons</b> <span>6</span></a></li>
-  <li class="gap"><a class="sec edge" style="--h: 265" href="#console">Console commands</a></li>
-  <li><a class="sec edge" style="--h: 190" href="#about">About this list</a></li>
-  <li><a class="sec edge" style="--h: 330" href="#fields">Codes that aren&rsquo;t record types</a></li>
-  <li><a class="sec edge" style="--h: 100" href="#why">Why record types matter</a></li>
+  <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
+  <li><a class="sec edge h170" href="#basics">Plugin basics</a></li>
+  <li><a class="sec edge h215" href="#glance">At a glance</a></li>
+  <li class="gap"><a class="sec edge h45" href="#popular"><b class="lbl">Popular record types</b> <span>33</span></a></li>
+  <li><a class="sec edge h182" href="#characters"><b class="lbl">Characters &amp; AI</b> <span>27</span></a></li>
+  <li><a class="sec edge h320" href="#items"><b class="lbl">Items</b> <span>27</span></a></li>
+  <li><a class="sec edge h98" href="#quests"><b class="lbl">Quests &amp; dialogue</b> <span>11</span></a></li>
+  <li><a class="sec edge h235" href="#world"><b class="lbl">World &amp; cells</b> <span>28</span></a></li>
+  <li><a class="sec edge h12" href="#space"><b class="lbl">Space &amp; planets</b> <span>27</span></a></li>
+  <li><a class="sec edge h150" href="#outposts"><b class="lbl">Outposts &amp; ship building</b> <span>5</span></a></li>
+  <li><a class="sec edge h288" href="#audio"><b class="lbl">Audio</b> <span>14</span></a></li>
+  <li><a class="sec edge h65" href="#visuals"><b class="lbl">Visuals &amp; effects</b> <span>25</span></a></li>
+  <li><a class="sec edge h202" href="#settings"><b class="lbl">Settings &amp; lists</b> <span>12</span></a></li>
+  <li><a class="sec edge h340" href="#other"><b class="lbl">Other</b> <span>4</span></a></li>
+  <li><a class="sec edge h118" href="#addons"><b class="lbl">Only in add-ons</b> <span>6</span></a></li>
+  <li class="gap"><a class="sec edge h265" href="#console">Console commands</a></li>
+  <li><a class="sec edge h190" href="#about">About this list</a></li>
+  <li><a class="sec edge h330" href="#fields">Codes that aren&rsquo;t record types</a></li>
+  <li><a class="sec edge h100" href="#why">Why record types matter</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Starfield 1.16.244.0 &middot; Starfield.esm &middot; 180 record types &middot; 3,829,246 records &middot; +6 types only in add-ons &middot; built 2026-12-05 14:06 UTC</p>
-  <h1>Starfield Record Types</h1>
+  <p class="eyebrow">Starfield 1.16.244.0 &middot; Starfield.esm &middot; 180 record types &middot; 3,829,246 records &middot; +6 types only in add-ons &middot; built 2026-12-16</p>
+  <div class="titlebar"><h1>Starfield Record Types</h1></div>
   <p class="lede">This page lists every four-letter record type in Starfield's main game file, with what it holds, how many there are, and a real example.
   These are the codes you see in xEdit, Spriggit and conflict reports: <code>GMST</code>, <code>KYWD</code>, <code>NPC_</code>, <code>CELL</code>, <code>QUST</code> and the rest.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
   <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
   <p class="byline">You can download this data as <a href="data/record-types.json">JSON</a> or <a href="data/record-types.csv">CSV</a> for scripts and AI tools. The files for add-on record types and field codes and the <a href="https://github.com/taosecurity/starfield-record-types/blob/main/data/README.md">data README</a> are in the same folder.</p>
 </header>
-<section id="richards-mods" class="cat mods" style="--h: 350">
+
+<section id="richards-mods" class="cat mods h350">
   <h2>Richard is modding</h2>
   <ul>
     <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="news" class="cat news" style="--h: 25">
-  <h2>What's new</h2>
-  <ul>
-    <li><strong>2026-12-05.</strong> You can now download the record types and field codes as JSON or CSV files for scripts and AI tools. The links are near the top of the page.</li>
-    <li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard's mods at Creations and Nexus Mods, and to Help Richard Help You.</li>
-    <li><strong>2026-11-29.</strong> The page now has the same look as the other Richard Presents pages: the same menu, What's new panel, section panels and footer. The page also no longer scrolls sideways on a phone.</li>
-  </ul>
-  <details class="news-older">
-    <summary style="cursor: pointer; color: var(--muted)">Earlier changes (5)</summary>
-    <ul>
-      <li><strong>2026-11-21.</strong> Search now also finds the "in cells" and "not sure" tags and the note under GMST, and a search for a short word next to a longer one highlights the longer match.</li>
-      <li><strong>2026-11-20.</strong> The section on what to check in the console now says that the console opens with the ~ key on PC only.</li>
-      <li><strong>2026-11-16.</strong> The links from record types to their console commands were checked, and they all work.</li>
-      <li><strong>2026-11-09.</strong> A Clear button next to the search box empties it in one click, and groups with no matches are hidden while you search.</li>
-      <li><strong>2026-11-08.</strong> The GMST row now explains that Starfield.esm holds only part of the game settings, and it links to Starfield Game Settings.</li>
-    </ul>
-  </details>
-</section>
-<div class="bar" role="search">
-  <span class="qwrap"><input type="search" id="q" placeholder="Search codes, names, explanations, editor IDs (press / to focus)" aria-label="Search record types" autocomplete="off"><button type="button" class="qclear" aria-label="Clear the search box" onclick="var q=document.getElementById('q');q.value='';q.dispatchEvent(new Event('input'));q.focus()">Clear</button></span>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-05.</strong> You can now download the record types and field codes as JSON or CSV files for scripts and AI tools. The links are near the top of the page.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> The page now has the same look as the other Richard Presents pages: the same menu, What&#x27;s new panel, section panels and footer. The page also no longer scrolls sideways on a phone.</li></ul><details class="news-older"><summary>Earlier changes (5)</summary><ul><li><strong>2026-11-21.</strong> Search now also finds the &quot;in cells&quot; and &quot;not sure&quot; tags and the note under GMST, and a search for a short word next to a longer one highlights the longer match.</li><li><strong>2026-11-20.</strong> The section on what to check in the console now says that the console opens with the ~ key on PC only.</li><li><strong>2026-11-16.</strong> The links from record types to their console commands were checked, and they all work.</li><li><strong>2026-11-09.</strong> A Clear button next to the search box empties it in one click, and groups with no matches are hidden while you search.</li><li><strong>2026-11-08.</strong> The GMST row now explains that Starfield.esm holds only part of the game settings, and it links to Starfield Game Settings.</li></ul></details></section>
+
+<div class="lead"><div class="bar" role="search">
+  <span class="qwrap"><input type="search" id="q" placeholder="Search codes, names, explanations, editor IDs (press / to focus)" aria-label="Search record types" autocomplete="off"><button type="button" class="qclear" id="qclear" aria-label="Clear the search box">Clear</button></span>
   <label><input type="checkbox" id="unsure"> Only "not sure" types</label>
   <span class="count" id="count"></span>
 </div>
 <p class="lede" id="nomatch" hidden>No record types match. Try a shorter word, or clear the search.</p>
-<section id="basics" class="cat" style="--h: 170" aria-label="Plugin basics">
+<section id="basics" class="cat h170" aria-label="Plugin basics">
   <details class="fold" data-key="sfrt-basics" data-what="the six Plugin basics boxes" open>
   <summary><h2>Plugin basics</h2> <span class="ovhint">click to hide</span></summary>
   <div class="kinds">
-    <div class="kind" style="--h: 45">
+    <div class="kind top h45">
       <h3>Plugins</h3>
       <p>A plugin is a game data file. It holds no code or art of its own;
       it's a database that says what exists in the game and how it behaves. <code>Starfield.esm</code> is the base game, about 1.4 GB.
@@ -231,13 +73,13 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
       <p><strong>Play with <code>.esm</code> files only.</strong> <code>.esp</code> files are for mod development in the Creation Kit; don't install them in the game you play.
       Starfield doesn't use <code>.esl</code> files: a "light" or "medium" plugin is an <code>.esm</code> with a flag set inside it.</p>
     </div>
-    <div class="kind" style="--h: 182">
+    <div class="kind top h182">
       <h3>Records and their codes</h3>
       <p>Each entry in the database is a <strong>record</strong>: one weapon, one quest, one game setting, one placed rock.
       A four-letter code at its start, the <strong>signature</strong>, says what type it is. <code>WEAP</code> is a weapon, <code>QUST</code> a quest.
       Short names get an underscore to make four letters, so a person is <code>NPC_</code>.</p>
     </div>
-    <div class="kind" style="--h: 320">
+    <div class="kind top h320">
       <h3>FormID and editor ID</h3>
       <p>Every record has a <strong>FormID</strong>, an 8-digit hex number such as <code>0000000F</code> (Credits). The game uses it to find the record.
       The first two digits say which plugin it comes from, by load order position, so a mod's FormIDs can differ between two players' games.
@@ -245,20 +87,20 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
       <p>Most records also have an <strong>editor ID</strong>, a readable name such as <code>GameHour</code> or <code>MQ101</code>. Modders and the console use it.
       Some types, such as navmeshes, have none.</p>
     </div>
-    <div class="kind" style="--h: 98">
+    <div class="kind top h98">
       <h3>Groups (GRUP)</h3>
       <p>Records of one type are kept together in a <strong>group</strong>, marked <code>GRUP</code> in the file: all keywords in one, all quests in another.
       Starfield.esm has 176 top-level groups. Places are nested: a worldspace holds blocks of cells, and each cell holds what's placed in it.
       That's why <code>REFR</code>, <code>ACHR</code>, <code>PGRE</code> and <code>PHZD</code> are marked <span class="tag inside">in cells</span> below: they have no group of their own.</p>
     </div>
-    <div class="kind" style="--h: 235">
+    <div class="kind top h235">
       <h3>Overrides, load order and conflicts</h3>
       <p>A mod changes a game record by including its own copy with the <strong>same FormID</strong>. That copy is an <strong>override</strong>, and it
       replaces the whole record, not just the part the mod meant to change. When two mods override the same record, the one that loads last wins and the other's change is lost.</p>
       <p>That is why <strong>load order</strong> matters and why conflict patches exist: a patch is a plugin loaded after both mods that carries one record with both changes.
       Mods that add their own new records instead of overriding the game's don't conflict this way.</p>
     </div>
-    <div class="kind" style="--h: 12">
+    <div class="kind top h12">
       <h3>Where you see these codes</h3>
       <ul>
         <li><strong>xEdit</strong> lists each plugin's groups by code and name, e.g. "KYWD - Keyword", and shows conflicts in color. The names on this page are xEdit's.</li>
@@ -270,23 +112,23 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
   </div>
   </details>
 </section>
-<section id="glance" class="cat" style="--h: 215" aria-label="At a glance">
+<section id="glance" class="cat h215" aria-label="At a glance">
   <details class="fold" data-key="sfrt-glance" data-what="the At a glance boxes" open>
   <summary><h2>At a glance</h2> <span class="ovhint">click to hide</span></summary>
   <div class="kinds">
     <div class="kind">
       <h3>The ten biggest types</h3>
       <ul class="big">
-      <li><a href="#t-refr"><code>REFR</code></a><span class="bar-o" title="Placed Object"><span class="bar-i" style="width:100.00%"></span></span><span class="n">3,291,860</span></li>
-      <li><a href="#t-info"><code>INFO</code></a><span class="bar-o" title="Dialog response"><span class="bar-i" style="width:3.84%"></span></span><span class="n">126,347</span></li>
-      <li><a href="#t-rfgp"><code>RFGP</code></a><span class="bar-o" title="Reference Group"><span class="bar-i" style="width:2.45%"></span></span><span class="n">80,584</span></li>
-      <li><a href="#t-dial"><code>DIAL</code></a><span class="bar-o" title="Dialog Topic"><span class="bar-i" style="width:2.07%"></span></span><span class="n">68,154</span></li>
-      <li><a href="#t-navm"><code>NAVM</code></a><span class="bar-o" title="Navmesh"><span class="bar-i" style="width:1.72%"></span></span><span class="n">56,576</span></li>
-      <li><a href="#t-cell"><code>CELL</code></a><span class="bar-o" title="Cell"><span class="bar-i" style="width:0.93%"></span></span><span class="n">30,717</span></li>
-      <li><a href="#t-stat"><code>STAT</code></a><span class="bar-o" title="Static"><span class="bar-i" style="width:0.63%"></span></span><span class="n">20,607</span></li>
-      <li><a href="#t-lmsw"><code>LMSW</code></a><span class="bar-o" title="Layered Material Swap"><span class="bar-i" style="width:0.39%"></span></span><span class="n">12,966</span></li>
-      <li><a href="#t-pkin"><code>PKIN</code></a><span class="bar-o" title="Pack-In"><span class="bar-i" style="width:0.34%"></span></span><span class="n">11,281</span></li>
-      <li><a href="#t-achr"><code>ACHR</code></a><span class="bar-o" title="Placed NPC"><span class="bar-i" style="width:0.29%"></span></span><span class="n">9,530</span></li>
+      <li><a href="#t-refr"><code>REFR</code></a><span class="bar-o" title="Placed Object"><span class="bar-i w100"></span></span><span class="n">3,291,860</span></li>
+      <li><a href="#t-info"><code>INFO</code></a><span class="bar-o" title="Dialog response"><span class="bar-i w4"></span></span><span class="n">126,347</span></li>
+      <li><a href="#t-rfgp"><code>RFGP</code></a><span class="bar-o" title="Reference Group"><span class="bar-i w2"></span></span><span class="n">80,584</span></li>
+      <li><a href="#t-dial"><code>DIAL</code></a><span class="bar-o" title="Dialog Topic"><span class="bar-i w2"></span></span><span class="n">68,154</span></li>
+      <li><a href="#t-navm"><code>NAVM</code></a><span class="bar-o" title="Navmesh"><span class="bar-i w2"></span></span><span class="n">56,576</span></li>
+      <li><a href="#t-cell"><code>CELL</code></a><span class="bar-o" title="Cell"><span class="bar-i w1"></span></span><span class="n">30,717</span></li>
+      <li><a href="#t-stat"><code>STAT</code></a><span class="bar-o" title="Static"><span class="bar-i w1"></span></span><span class="n">20,607</span></li>
+      <li><a href="#t-lmsw"><code>LMSW</code></a><span class="bar-o" title="Layered Material Swap"><span class="bar-i w0"></span></span><span class="n">12,966</span></li>
+      <li><a href="#t-pkin"><code>PKIN</code></a><span class="bar-o" title="Pack-In"><span class="bar-i w0"></span></span><span class="n">11,281</span></li>
+      <li><a href="#t-achr"><code>ACHR</code></a><span class="bar-o" title="Placed NPC"><span class="bar-i w0"></span></span><span class="n">9,530</span></li>
       </ul>
     </div>
     <div class="kind">
@@ -302,12 +144,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
   </div>
   </details>
 </section>
-<section id="popular" class="cat dat" style="--h: 45">
+<section id="popular" class="cat dat h45">
   <h2>Popular record types <small></small></h2>
   <p class="lede">These are hand-picked: the types modders and testers meet most, in a rough order from characters and items to quests, places and settings. Each one also appears in its own category below.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="p-npc_" data-hay="npc_ non-player character the base record for any person, robot or creature, including the player. it sets race, stats, looks, inventory, factions and ai. people standing in the world are placed copies of it (achr). player   characters &amp; ai " data-unsure="0" data-dup="1"><td class="code" data-t>NPC_</td><td><span data-t>Non-Player Character</span> </td><td><span data-t>The base record for any person, robot or creature, including the player. It sets race, stats, looks, inventory, factions and AI. People standing in the world are placed copies of it (ACHR).</span></td><td class="num">7,131</td><td class="eg"><span data-t>Player</span></td></tr>
       <tr id="p-achr" data-hay="achr placed npc one person or creature placed in a cell: a copy of an npc_ base record with its own position. these live inside cells, not in a top-level group. issaeklundref in cells  characters &amp; ai " data-unsure="0" data-dup="1"><td class="code" data-t>ACHR</td><td><span data-t>Placed NPC</span> <span class="tag inside" title="Lives inside cells, not in its own top-level group">in cells</span></td><td><span data-t>One person or creature placed in a cell: a copy of an NPC_ base record with its own position. These live inside cells, not in a top-level group.</span></td><td class="num">9,530</td><td class="eg"><span data-t>IssaEklundREF</span></td></tr>
@@ -345,12 +186,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="characters" class="cat dat" style="--h: 182">
+<section id="characters" class="cat dat h182">
   <h2>Characters &amp; AI <small></small></h2>
   <p class="lede">These types cover people, creatures, their stats and how they think, move and fight.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-aact" data-hay="aact action a named action the game sends to the animation and ai systems, such as reload, jump, draw or fire. actionreload   characters &amp; ai " data-unsure="0"><td class="code" data-t>AACT</td><td><span data-t>Action</span> </td><td><span data-t>A named action the game sends to the animation and AI systems, such as reload, jump, draw or fire.</span></td><td class="num">222</td><td class="eg"><span data-t>ActionReload</span></td></tr>
       <tr id="t-achr" data-hay="achr placed npc one person or creature placed in a cell: a copy of an npc_ base record with its own position. these live inside cells, not in a top-level group. issaeklundref in cells  characters &amp; ai " data-unsure="0"><td class="code" data-t>ACHR</td><td><span data-t>Placed NPC</span> <span class="tag inside" title="Lives inside cells, not in its own top-level group">in cells</span></td><td><span data-t>One person or creature placed in a cell: a copy of an NPC_ base record with its own position. These live inside cells, not in a top-level group.</span></td><td class="num">9,530</td><td class="eg"><span data-t>IssaEklundREF</span></td></tr>
@@ -382,12 +222,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="items" class="cat dat" style="--h: 320">
+<section id="items" class="cat dat h320">
   <h2>Items <small></small></h2>
   <p class="lede">These types cover everything you can carry, equip, craft or fire, plus the weapon-handling data behind it.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-aamd" data-hay="aamd aim assist model data aim assist settings for controller players, per weapon kind. rifle_aam   items " data-unsure="0"><td class="code" data-t>AAMD</td><td><span data-t>Aim Assist Model Data</span> </td><td><span data-t>Aim assist settings for controller players, per weapon kind.</span></td><td class="num">6</td><td class="eg"><span data-t>Rifle_AAM</span></td></tr>
       <tr id="t-aapd" data-hay="aapd aim assist pose data aim assist pose data: where aim assist pulls toward on each body type (humans, robots, creatures). aapd_humans   items " data-unsure="0"><td class="code" data-t>AAPD</td><td><span data-t>Aim Assist Pose Data</span> </td><td><span data-t>Aim assist pose data: where aim assist pulls toward on each body type (humans, robots, creatures).</span></td><td class="num">22</td><td class="eg"><span data-t>AAPD_Humans</span></td></tr>
@@ -419,12 +258,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="quests" class="cat dat" style="--h: 98">
+<section id="quests" class="cat dat h98">
   <h2>Quests &amp; dialogue <small></small></h2>
   <p class="lede">These types cover quests, conversations, scenes and the system that starts quests for you.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-cndf" data-hay="cndf condition form a condition form: a saved set of conditions that many other records can share instead of repeating them. se_cnd_encounterroll_civilized   quests &amp; dialogue " data-unsure="0"><td class="code" data-t>CNDF</td><td><span data-t>Condition Form</span> </td><td><span data-t>A condition form: a saved set of conditions that many other records can share instead of repeating them.</span></td><td class="num">899</td><td class="eg"><span data-t>SE_CND_EncounterRoll_Civilized</span></td></tr>
       <tr id="t-dial" data-hay="dial dialog topic a dialogue topic: one thing a conversation can be about, such as a greeting or a player choice. it holds the lines (info) that answer it. cf01_hellos   quests &amp; dialogue " data-unsure="0"><td class="code" data-t>DIAL</td><td><span data-t>Dialog Topic</span> </td><td><span data-t>A dialogue topic: one thing a conversation can be about, such as a greeting or a player choice. It holds the lines (INFO) that answer it.</span></td><td class="num">68,154</td><td class="eg"><span data-t>CF01_Hellos</span></td></tr>
@@ -440,12 +278,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="world" class="cat dat" style="--h: 235">
+<section id="world" class="cat dat h235">
   <h2>World &amp; cells <small></small></h2>
   <p class="lede">These types cover places and the things put in them: cells, worldspaces, placed objects, doors, furniture, navmeshes.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-acti" data-hay="acti activator an activator: an object that does something when used or touched, such as buttons, switches, triggers and some markers. defaultproceduralwater   world &amp; cells " data-unsure="0"><td class="code" data-t>ACTI</td><td><span data-t>Activator</span> </td><td><span data-t>An activator: an object that does something when used or touched, such as buttons, switches, triggers and some markers.</span></td><td class="num">1,463</td><td class="eg"><span data-t>DefaultProceduralWater</span></td></tr>
       <tr id="t-bnds" data-hay="bnds bendable spline a bendable spline: a wire, rope or cable that bends between two points. splinerope01   world &amp; cells " data-unsure="0"><td class="code" data-t>BNDS</td><td><span data-t>Bendable Spline</span> </td><td><span data-t>A bendable spline: a wire, rope or cable that bends between two points.</span></td><td class="num">14</td><td class="eg"><span data-t>SplineRope01</span></td></tr>
@@ -478,12 +315,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="space" class="cat dat" style="--h: 12">
+<section id="space" class="cat dat h12">
   <h2>Space &amp; planets <small></small></h2>
   <p class="lede">These types cover stars, planets, biomes, planet terrain, weather, and the ships and stations you meet in space.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-atmo" data-hay="atmo atmosphere an atmosphere: the color and density of a planet&#x27;s air and sky. atmovioletbasedense01   space &amp; planets " data-unsure="0"><td class="code" data-t>ATMO</td><td><span data-t>Atmosphere</span> </td><td><span data-t>An atmosphere: the color and density of a planet&#x27;s air and sky.</span></td><td class="num">594</td><td class="eg"><span data-t>AtmoVioletBaseDense01</span></td></tr>
       <tr id="t-biom" data-hay="biom biome a biome: one kind of planet terrain with its plants, creatures, ground cover and resources. frozenlifelondinion   space &amp; planets " data-unsure="0"><td class="code" data-t>BIOM</td><td><span data-t>Biome</span> </td><td><span data-t>A biome: one kind of planet terrain with its plants, creatures, ground cover and resources.</span></td><td class="num">431</td><td class="eg"><span data-t>FrozenLifeLondinion</span></td></tr>
@@ -515,12 +351,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="outposts" class="cat dat" style="--h: 150">
+<section id="outposts" class="cat dat h150">
   <h2>Outposts &amp; ship building <small></small></h2>
   <p class="lede">These types cover the snap system that joins ship and outpost parts, research, and builder colors.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-clfm" data-hay="clfm color a named color. in starfield these hold the ship builder&#x27;s recent colors. shipbuilderrecentcolor12   outposts &amp; ship building " data-unsure="0"><td class="code" data-t>CLFM</td><td><span data-t>Color</span> </td><td><span data-t>A named color. In Starfield these hold the ship builder&#x27;s recent colors.</span></td><td class="num">12</td><td class="eg"><span data-t>ShipBuilderRecentColor12</span></td></tr>
       <tr id="t-rspj" data-hay="rspj research project a research project at the research lab, with its costs and what it unlocks. equipment_research_backpack_01   outposts &amp; ship building " data-unsure="0"><td class="code" data-t>RSPJ</td><td><span data-t>Research Project</span> </td><td><span data-t>A research project at the research lab, with its costs and what it unlocks.</span></td><td class="num">82</td><td class="eg"><span data-t>Equipment_Research_Backpack_01</span></td></tr>
@@ -530,12 +365,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="audio" class="cat dat" style="--h: 288">
+<section id="audio" class="cat dat h288">
   <h2>Audio <small></small></h2>
   <p class="lede">These types cover ambience, music, footsteps, reverb and the Wwise sound engine links.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-ambs" data-hay="ambs ambience set an ambience set: background sound loops for a place, such as a ship&#x27;s hum or wind in a biome. ambienceset_int_shiplarge_science   audio " data-unsure="0"><td class="code" data-t>AMBS</td><td><span data-t>Ambience Set</span> </td><td><span data-t>An ambience set: background sound loops for a place, such as a ship&#x27;s hum or wind in a biome.</span></td><td class="num">292</td><td class="eg"><span data-t>AmbienceSet_Int_ShipLarge_Science</span></td></tr>
       <tr id="t-aopf" data-hay="aopf audio occlusion primitive an audio occlusion primitive: how much a shape muffles sound passing through it. audioocclusionprimitive_neonweather   audio " data-unsure="0"><td class="code" data-t>AOPF</td><td><span data-t>Audio Occlusion Primitive</span> </td><td><span data-t>An audio occlusion primitive: how much a shape muffles sound passing through it.</span></td><td class="num">18</td><td class="eg"><span data-t>AudioOcclusionPrimitive_NeonWeather</span></td></tr>
@@ -554,12 +388,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="visuals" class="cat dat" style="--h: 65">
+<section id="visuals" class="cat dat h65">
   <h2>Visuals &amp; effects <small></small></h2>
   <p class="lede">These types cover lighting, image look, fog, particles, explosions, impacts, decals and cameras.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-addn" data-hay="addn addon node an addon node: an effect attached at a named point on a model, such as a ship&#x27;s landing lights or dust kicked up. lightnodeshiplandinglightspot   visuals &amp; effects " data-unsure="0"><td class="code" data-t>ADDN</td><td><span data-t>Addon Node</span> </td><td><span data-t>An addon node: an effect attached at a named point on a model, such as a ship&#x27;s landing lights or dust kicked up.</span></td><td class="num">77</td><td class="eg"><span data-t>LightNodeShipLandingLightSpot</span></td></tr>
       <tr id="t-anio" data-hay="anio animated object an animated object: a prop an actor holds during an animation, such as a book or id card. animobjectidcard   visuals &amp; effects " data-unsure="0"><td class="code" data-t>ANIO</td><td><span data-t>Animated Object</span> </td><td><span data-t>An animated object: a prop an actor holds during an animation, such as a book or ID card.</span></td><td class="num">63</td><td class="eg"><span data-t>AnimObjectIDCard</span></td></tr>
@@ -589,12 +422,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="settings" class="cat dat" style="--h: 202">
+<section id="settings" class="cat dat h202">
   <h2>Settings &amp; lists <small></small></h2>
   <p class="lede">These types cover game settings, globals, keywords, lists and other shared building blocks.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-coll" data-hay="coll collision layer a collision layer: a physics group that decides what bumps into what. l_static   settings &amp; lists " data-unsure="0"><td class="code" data-t>COLL</td><td><span data-t>Collision Layer</span> </td><td><span data-t>A collision layer: a physics group that decides what bumps into what.</span></td><td class="num">62</td><td class="eg"><span data-t>L_STATIC</span></td></tr>
       <tr id="t-cur3" data-hay="cur3 curve 3d not sure. a 3d curve; the samples set water color and light scattering. water_sediment_sulfur not sure  settings &amp; lists " data-unsure="1"><td class="code" data-t>CUR3</td><td><span data-t>Curve 3D</span> <span class="tag unsure" title="Best guess: the explanation may be wrong">not sure</span></td><td><span data-t>Not sure. A 3D curve; the samples set water color and light scattering.</span></td><td class="num">36</td><td class="eg"><span data-t>Water_Sediment_Sulfur</span></td></tr>
@@ -611,12 +443,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="other" class="cat dat" style="--h: 340">
+<section id="other" class="cat dat h340">
   <h2>Other <small></small></h2>
   <p class="lede">These types cover achievements, load screens, photo mode and editor-only helpers.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-chal" data-hay="chal challenge a challenge: achievements, such as killing starborn or building things. kill_starborn_achievement   other " data-unsure="0"><td class="code" data-t>CHAL</td><td><span data-t>Challenge</span> </td><td><span data-t>A challenge: achievements, such as killing Starborn or building things.</span></td><td class="num">8</td><td class="eg"><span data-t>Kill_Starborn_Achievement</span></td></tr>
       <tr id="t-layr" data-hay="layr layer a layer: creation kit layers that sort placed objects while editing. mostly for the editor. reddevilmine_initialarea_decals   other " data-unsure="0"><td class="code" data-t>LAYR</td><td><span data-t>Layer</span> </td><td><span data-t>A layer: Creation Kit layers that sort placed objects while editing. Mostly for the editor.</span></td><td class="num">6,348</td><td class="eg"><span data-t>RedDevilMine_InitialArea_Decals</span></td></tr>
@@ -625,12 +456,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="addons" class="cat dat" style="--h: 118">
+<section id="addons" class="cat dat h118">
   <h2>Only in add-ons <small></small></h2>
   <p class="lede">These are record types that Starfield.esm doesn&#x27;t use but the official add-on files do: Shattered Space, Bethesda&#x27;s other add-on masters (SFBGS…), the Trackers Alliance files and the ship blueprint files. These 6 are not in the 180 counted above.</p>
   <div class="frame"><table>
-    <colgroup><col class="c-code"><col class="c-name"><col class="c-what"><col class="c-n"><col class="c-eg"></colgroup>
-    <thead><tr><th>Code</th><th>Name (xEdit)</th><th>What it is</th><th class="num">Records</th><th>Sample editor ID</th></tr></thead>
+    <thead><tr><th class="c-code">Code</th><th class="c-name">Name (xEdit)</th><th class="c-what">What it is</th><th class="num c-n">Records</th><th class="c-eg">Sample editor ID</th></tr></thead>
     <tbody>
       <tr id="t-gpof" data-hay="gpof gameplay option one setting in the gameplay options menu, such as ammo weight or aim assistance, and the value it changes. mods add their own options the same way. sfbgs007.esm (bethesda add-on): 18; sfbgs00d.esm (bethesda add-on): 12; sfbgs050.esm (bethesda add-on): 1 peo_gpo_ammoweight add-on add-ons only" data-unsure="0"><td class="code" data-t>GPOF</td><td><span data-t>Gameplay Option</span> </td><td><span data-t>One setting in the Gameplay Options menu, such as ammo weight or aim assistance, and the value it changes. Mods add their own options the same way.</span><span class="where">Only in <span data-t>SFBGS007.esm (Bethesda add-on): 18; SFBGS00D.esm (Bethesda add-on): 12; SFBGS050.esm (Bethesda add-on): 1</span></span></td><td class="num">31</td><td class="eg"><span data-t>PEO_GPO_AmmoWeight</span></td></tr>
       <tr id="t-gpog" data-hay="gpog gameplay options group a group of gameplay options: one heading or page in that menu that holds options (gpof) or other groups. sfbgs007.esm (bethesda add-on): 2; sfbgs00d.esm (bethesda add-on): 1; sfbgs050.esm (bethesda add-on): 1 gpo_main add-on add-ons only" data-unsure="0"><td class="code" data-t>GPOG</td><td><span data-t>Gameplay Options Group</span> </td><td><span data-t>A group of Gameplay Options: one heading or page in that menu that holds options (GPOF) or other groups.</span><span class="where">Only in <span data-t>SFBGS007.esm (Bethesda add-on): 2; SFBGS00D.esm (Bethesda add-on): 1; SFBGS050.esm (Bethesda add-on): 1</span></span></td><td class="num">4</td><td class="eg"><span data-t>GPO_Main</span></td></tr>
@@ -641,14 +471,13 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="console" class="cat" style="--h: 265">
+<section id="console" class="cat h265">
   <h2>Record types the console works with</h2>
   <p>Many console commands take a record as their input: a quest for <code>setstage</code>, a global for <code>getglobalvalue</code>, an item for <code>additem</code>.
   Commands that act on "the target" work on placed copies (<code>REFR</code>, <code>ACHR</code>): click one with the console open, or put <code>player.</code> or a FormID in front.
   Each command links to its topic on the <a href="https://taosecurity.github.io/starfield-console-commands/" target="_blank" rel="noopener">Starfield Console Commands</a> page.</p>
   <div class="frame"><table class="cmds">
-    <colgroup><col class="k-type"><col class="k-cmd"><col class="k-eg"><col class="k-note"></colgroup>
-    <thead><tr><th>Record type</th><th>Commands</th><th>Example</th><th>Note</th></tr></thead>
+    <thead><tr><th class="k-type">Record type</th><th class="k-cmd">Commands</th><th class="k-eg">Example</th><th class="k-note">Note</th></tr></thead>
     <tbody>
       <tr><td><span class="typelist"><a href="#t-qust">QUST</a></span></td><td><span class="cmdlist"><a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">sqs</a> <a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">setstage</a> <a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">getstage</a> <a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">startquest</a> <a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">stopquest</a> <a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">completequest</a> <a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">sqo</a> <a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">movetoqt</a> <a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">sqv</a> <a href="https://taosecurity.github.io/starfield-console-commands/#papyrus" target="_blank" rel="noopener">cqf</a></span></td><td><code>setstage MQ101 10</code></td><td>Quests from light plugins often need the FormID instead of the editor ID.</td></tr>
       <tr><td><span class="typelist"><a href="#t-scen">SCEN</a></span></td><td><span class="cmdlist"><a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">startscene</a> <a href="https://taosecurity.github.io/starfield-console-commands/#quests" target="_blank" rel="noopener">stopscene</a></span></td><td></td><td></td></tr>
@@ -671,7 +500,7 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
 </section>
-<section id="about" class="cat" style="--h: 190">
+<section id="about" class="cat h190">
   <h2>About this list</h2>
   <ul>
     <li>Counts and editor IDs were read from the Steam copy of <code>Starfield.esm</code> for Starfield 1.16.244.0 (file date 2026-06-12). Each sample is a real editor ID from that file.
@@ -683,14 +512,13 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     <li>A game update can add records or types; the list is regenerated after updates.</li>
   </ul>
 </section>
-<section id="fields" class="cat" style="--h: 330">
+<section id="fields" class="cat h330">
   <h2>Codes that aren't record types</h2>
   <p>Inside each record, every piece of data is a <strong>field</strong> (also called a subrecord) with its own four-letter code. Field codes look just like record type codes,
   so they turn up in tool errors and xEdit views. The game's own files use 733 different ones. Most short ones (<code>DNAM</code>, <code>ANAM</code>, <code>NAM1</code> and so on)
   mean something different in each record type; the ones below mean the same thing wherever they appear.</p>
   <div class="frame"><table class="fields">
-    <colgroup><col class="f-code"><col class="f-what"><col class="f-in"></colgroup>
-    <thead><tr><th>Code</th><th>What it holds</th><th>Used in</th></tr></thead>
+    <thead><tr><th class="f-code">Code</th><th class="f-what">What it holds</th><th class="f-in">Used in</th></tr></thead>
     <tbody>
       <tr class="fgroup"><th colspan="3">On many record types</th></tr>
       <tr><td class="code"><code>EDID</code></td><td>Editor ID: the readable name modders and the console use, such as GameHour.</td><td>181 record types</td></tr>
@@ -731,7 +559,7 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
   stop with an "unknown subrecord TROI" error or drop it when they copy the line. If you see that error, the plugin isn't broken; the tool is behind.</p>
   <p>The plugin header, <code>TES4</code>, is itself a record: the first one in every plugin. It isn't counted in the tables above because each plugin has exactly one.</p>
 </section>
-<section id="why" class="cat" style="--h: 100">
+<section id="why" class="cat h100">
   <h2>Why record types matter</h2>
   <h3>An example: two mods change Sarah Morgan</h3>
   <p>Say Mod A gives Sarah Morgan a new outfit and Mod B changes her combat AI. In the game she wears her old outfit, and it isn't obvious why.</p>
@@ -767,8 +595,7 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
   <code>player.additem</code> needs the base ID. Clicking a pistol on the floor in the console gives you the reference ID instead, which <code>additem</code> won't accept.</p>
   <p>Other things are made of several record types too:</p>
   <div class="frame"><table class="why">
-    <colgroup><col style="width: 20%"><col></colgroup>
-    <thead><tr><th>Thing</th><th>Record types</th></tr></thead>
+    <thead><tr><th class="w-thing">Thing</th><th>Record types</th></tr></thead>
     <tbody>
       <tr><td>A piece of armor</td><td><code>ARMO</code> (the item: name, value, keywords) + <code>ARMA</code> (the 3D model for each body type). If a mod's armor shows up invisible, the <code>ARMA</code> is usually the problem, not the <code>ARMO</code>.</td></tr>
       <tr><td>A modded weapon</td><td><code>WEAP</code> + <code>OMOD</code> (each attachment, such as a scope) + often <code>LVLI</code> (the leveled list that decides where it drops)</td></tr>
@@ -778,7 +605,9 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
     </tbody>
   </table></div>
   <p><strong>Why it matters when testing:</strong> when a bug report says "Sarah's outfit is wrong" or "the scope is missing", the record type tells you which record to look at in xEdit or a conflict checker. Otherwise you could end up comparing the wrong one.</p>
-</section>
+</section></div>
+
+
 <footer>
   <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
   <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
@@ -786,170 +615,9 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
 </footer>
 </main>
 </div>
-<script>
-(function () {
-  var q = document.getElementById('q'), unsure = document.getElementById('unsure');
-  var rows = [].slice.call(document.querySelectorAll('tr[data-hay]'));
-  var cells = rows.map(function (r) { return [].slice.call(r.querySelectorAll('[data-t]')); });
-  cells.forEach(function (cs) { cs.forEach(function (c) { c._t = c.textContent; }); });
-  function hl(el, terms) {
-    var text = el._t; el.textContent = '';
-    if (!terms.length) { el.textContent = text; return; }
-    var low = text.toLowerCase(), i = 0;
-    // lowercasing can change a string's length (e.g. U+0130): then match positions don't fit, so skip highlighting
-    if (low.length !== text.length) { el.textContent = text; return; }
-    while (i < text.length) {
-      var best = -1, len = 0;
-      terms.forEach(function (t) { var j = low.indexOf(t, i); if (j >= 0 && (best < 0 || j < best || (j === best && t.length > len))) { best = j; len = t.length; } });
-      if (best < 0) { el.appendChild(document.createTextNode(text.slice(i))); break; }
-      if (best > i) el.appendChild(document.createTextNode(text.slice(i, best)));
-      var m = document.createElement('mark'); m.textContent = text.slice(best, best + len); el.appendChild(m);
-      i = best + len;
-    }
-  }
-  function render() {
-    var terms = q.value.toLowerCase().split(/\s+/).filter(Boolean), total = 0;
-    rows.forEach(function (r, k) {
-      var ok = (!unsure.checked || r.dataset.unsure === '1') &&
-               terms.every(function (t) { return r.dataset.hay.indexOf(t) >= 0; });
-      r.hidden = !ok;
-      if (ok) { if (!r.dataset.dup) total++; cells[k].forEach(function (c) { hl(c, terms); }); }
-    });
-    document.querySelectorAll('section.dat').forEach(function (sec) {
-      var all = sec.querySelectorAll('tr[data-hay]').length, n = sec.querySelectorAll('tr[data-hay]:not([hidden])').length;
-      sec.hidden = n === 0;
-      sec.querySelector('h2 small').textContent = n === all ? n + ' types' : n + ' of ' + all + ' types';
-      var link = document.querySelector('.toc a[href="#' + sec.id + '"]');
-      link.querySelector('span').textContent = n;
-      link.classList.toggle('none', n === 0);
-    });
-    document.getElementById('count').textContent = total + (total === 1 ? ' type' : ' types');
-    document.getElementById('nomatch').hidden = total > 0;
-  }
-  q.addEventListener('input', render);
-  unsure.addEventListener('change', render);
-  document.addEventListener('keydown', function (e) {
-    var a = document.activeElement;
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-    if (a && (a === q || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return;
-    e.preventDefault(); q.focus();
-  });
-  // Plugin basics / At a glance: fold away, and remember the choice in this browser
-  document.querySelectorAll('details.fold').forEach(function (d) {
-    var hint = d.querySelector('.ovhint');
-    function setHint() { hint.textContent = d.open ? 'click to hide' : 'click to show ' + d.dataset.what; }
-    try { if (localStorage.getItem(d.dataset.key) === 'closed') d.open = false; } catch (e) {}
-    setHint();
-    d.addEventListener('toggle', function () {
-      setHint();
-      try { localStorage.setItem(d.dataset.key, d.open ? 'open' : 'closed'); } catch (e) {}
-    });
-    var link = document.querySelector('.toc a[href="#' + d.parentNode.id + '"]');
-    if (link) link.addEventListener('click', function () { d.open = true; });
-  });
-  render();
-})();
-</script>
-<script>
-/* Menu highlight (2026-11-29)
-   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
-   it has no dependencies and changes nothing but the links' "active" class and aria-current.
-
-   Settings, as attributes on the menu element (all optional):
-     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). A page can use
-                           a.sec so the indented card links never light up.
-     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
-                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
-                           menu click always lights the section it jumped to.
-   The menu element is the first element with a data-spy attribute, or else the first .toc.
-
-   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
-   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
-   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
-   rarely needs it. */
-(function () {
-  'use strict';
-  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  function start() {
-    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
-    if (!menu) return;
-    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
-    var line = parseFloat(menu.getAttribute('data-spy-line'));
-    if (!(line >= 0)) line = 100;
-    var found;
-    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
-
-    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
-      var el = document.getElementById(raw);
-      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
-      return el;
-    }
-    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
-    found.forEach(function (a) {
-      var href = a.getAttribute('href') || '';
-      if (href.charAt(0) !== '#' || href.length < 2) return;
-      var t = byId(href.slice(1));
-      if (!t) return;
-      pairs.push({ a: a, t: t });
-      if (targets.indexOf(t) < 0) targets.push(t);
-    });
-    if (!targets.length) return;
-    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
-
-    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
-    function shown(t) { return t.getClientRects().length > 0; }
-
-    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
-    // The hash may name the section itself or anything inside it.
-    function hashSection(vis) {
-      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
-      while (el && vis.indexOf(el) < 0) el = el.parentElement;
-      if (!el) return null;
-      var r = el.getBoundingClientRect();
-      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
-    }
-
-    var current, queued = false;   // current starts undefined, so the first check always sets the links
-    function update() {
-      queued = false;
-      var vis = targets.filter(shown), cur = null;
-      if (vis.length) {
-        cur = vis[0];
-        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
-        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
-        // is on screen, else the last one. Not when the whole page fits.
-        var h = document.documentElement.scrollHeight;
-        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
-        if (bottom) {
-          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
-          var jumped = hashSection(vis);
-          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
-        }
-      }
-      if (cur === current) return;
-      current = cur;
-      pairs.forEach(function (p) {
-        var on = p.t === cur;
-        p.a.classList.toggle('active', on);
-        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
-      });
-    }
-    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-
-    window.addEventListener('hashchange', queue);
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    window.addEventListener('load', queue);
-    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
-    if ('MutationObserver' in window) {
-      var mo = new MutationObserver(queue);
-      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
-    }
-    window.houseSpy = { refresh: queue };
-    update();
-  }
-})();
-</script>
+<script src="assets/kit.e61e3e0932.js"></script>
+<script src="assets/rt.98cdcb08ba.js"></script>
+<script src="assets/spy.bb87367892.js"></script>
+<script src="assets/menu-toggle.2c3394fd64.js"></script>
 </body>
 </html>
