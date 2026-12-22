@@ -3,7 +3,7 @@
   "house.css": "assets/house.1b1444414a.css",
   "kit.css": "assets/kit.bca1a2c808.css",
   "kit.js": "assets/kit.fe2c1f35d0.js",
-  "menu-toggle.js": "assets/menu-toggle.6bfcdd509d.js",
+  "menu-toggle.js": "assets/menu-toggle.57c1cf9747.js",
   "rt.css": "assets/rt.4aa9590b8e.css",
   "rt.js": "assets/rt.98cdcb08ba.js",
   "spy.js": "assets/spy.4c040438c5.js"
@@ -14,18 +14,18 @@
   "assets/house.1b1444414a.css",
   "assets/kit.bca1a2c808.css",
   "assets/kit.fe2c1f35d0.js",
-  "assets/menu-toggle.6bfcdd509d.js",
+  "assets/menu-toggle.57c1cf9747.js",
   "assets/rt.4aa9590b8e.css",
   "assets/rt.98cdcb08ba.js",
   "assets/spy.4c040438c5.js",
   "index.html"
  ],
- "fingerprint": "sha256:05fc6ee8589fb53f8091af8f8ad3237b2473d51a2fc595405727b11c408a2700",
+ "fingerprint": "sha256:f01dfaf8b4b3b2b6a6c392dd7c0d92bfc124acd2f0e3eeb863271237bced4d3b",
  "kit": "1",
  "pages": {
   "index.html": {
    "date": "2026-12-21",
-   "hash": "7eb71cc8a1b36607b5b52ad15bfe9ecf4aa10a221f73144299c0f2b76c156d16"
+   "hash": "99de3db07f7a2e691190f1aad106157f4d2181c9e4b968f9ea53ad98841132fb"
   }
  },
  "schema": 1
