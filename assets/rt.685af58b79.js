@@ -39,13 +39,21 @@
     document.getElementById('count').textContent = total + (total === 1 ? ' type' : ' types');
     document.getElementById('nomatch').hidden = total > 0;
   }
-  // a link to a row or section the search or the filter hides: show every row first, so the link can reach it
+  // a link (or Back) to a row or section the search or the filter hides: show every row first, so it can be reached
+  function reveal(hash) {
+    var goal = document.getElementById(hash.slice(1));
+    if (!goal || !goal.matches('tr[data-hay], section.dat') || !goal.hidden) return null;
+    q.value = ''; unsure.checked = false; render();
+    return goal;
+  }
   document.addEventListener('click', function (e) {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // opens elsewhere, so this page keeps its search
     var a = e.target.closest('a[href^="#"]');
-    var goal = a && document.getElementById(a.getAttribute('href').slice(1));
-    if (!goal || !goal.matches('tr[data-hay], section.dat') || !goal.hidden) return;
-    q.value = ''; unsure.checked = false; render();
+    if (a) reveal(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', function () {
+    var goal = reveal(location.hash);
+    if (goal) goal.scrollIntoView();
   });
   q.addEventListener('input', render);
   unsure.addEventListener('change', render);

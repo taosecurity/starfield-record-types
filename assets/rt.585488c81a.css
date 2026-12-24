@@ -11,7 +11,6 @@ h2 small { font: 13px var(--mono); color: var(--muted); font-weight: 400; }
 .toc a span { color: var(--side-muted); font: 12px var(--mono); font-variant-numeric: tabular-nums; }
 main { max-width: 100rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; min-width: 0; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 header, section { display: grid; gap: 12px; min-width: 0; }
-header, section, tr[id] { scroll-margin-top: 112px; }
 .lede { font-size: 16px; color: var(--muted); }
 .byline { font-size: 14px; color: var(--muted); }
 section.cat > h2 { padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
