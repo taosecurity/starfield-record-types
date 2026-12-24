@@ -5,10 +5,18 @@
   "kit.js": "assets/kit.fe2c1f35d0.js",
   "menu-toggle.js": "assets/menu-toggle.649989d7c1.js",
   "rt.css": "assets/rt.4aa9590b8e.css",
-  "rt.js": "assets/rt.98cdcb08ba.js",
+  "rt.js": "assets/rt.ed35474478.js",
   "spy.js": "assets/spy.4c040438c5.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+ "facts": {
+  "counts": [
+   "180 record types",
+   "3,829,246 records",
+   "+6 types only in add-ons"
+  ],
+  "game": "1.16.244"
+ },
  "files": [
   ".nojekyll",
   "assets/house.1b1444414a.css",
@@ -16,16 +24,16 @@
   "assets/kit.fe2c1f35d0.js",
   "assets/menu-toggle.649989d7c1.js",
   "assets/rt.4aa9590b8e.css",
-  "assets/rt.98cdcb08ba.js",
+  "assets/rt.ed35474478.js",
   "assets/spy.4c040438c5.js",
   "index.html"
  ],
- "fingerprint": "sha256:20924dcebf2597b25f30a3fdc1cb972a37b250581ed8ee9bbd23026b99c5b41b",
+ "fingerprint": "sha256:17a0024100d2307f38fd5f2550a7deb36d54b3d0475a0882de052c0e1ceff1b5",
  "kit": "1",
  "pages": {
   "index.html": {
-   "date": "2026-12-21",
-   "hash": "92a7429b0f55369ec53266015a7c343391bc317ffd20a012f4bf5da8c8d9890d"
+   "date": "2026-12-24",
+   "hash": "d9668a8fd3ea3ffb3e7bf4df6aa02c7603fb32289fff6c0c66a6e18c99217bfc"
   }
  },
  "schema": 1

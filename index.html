@@ -32,13 +32,13 @@
   <li><a class="sec edge h340" href="#other"><b class="lbl">Other</b> <span>4</span></a></li>
   <li><a class="sec edge h118" href="#addons"><b class="lbl">Only in add-ons</b> <span>6</span></a></li>
   <li class="gap"><a class="sec edge h265" href="#console">Console commands</a></li>
-  <li><a class="sec edge h190" href="#about">About this list</a></li>
   <li><a class="sec edge h330" href="#fields">Codes that aren&rsquo;t record types</a></li>
   <li><a class="sec edge h100" href="#why">Why record types matter</a></li>
+  <li><a class="sec edge h190" href="#about">About this page</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Starfield 1.16.244.0 &middot; Starfield.esm &middot; 180 record types &middot; 3,829,246 records &middot; +6 types only in add-ons &middot; built 2026-12-21</p>
+  <p class="eyebrow">Starfield 1.16.244 &middot; 180 record types &middot; 3,829,246 records &middot; +6 types only in add-ons &middot; Starfield.esm &middot; page built 2026-12-24</p>
   <div class="titlebar"><h1>Starfield Record Types</h1></div>
   <p class="lede">This page lists every four-letter record type in Starfield's main game file, with what it holds, how many there are, and a real example.
   These are the codes you see in xEdit, Spriggit and conflict reports: <code>GMST</code>, <code>KYWD</code>, <code>NPC_</code>, <code>CELL</code>, <code>QUST</code> and the rest.</p>
@@ -54,11 +54,11 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools.</li><li><strong>2026-12-05.</strong> You can now download the record types and field codes as JSON or CSV files for scripts and AI tools. The links are near the top of the page.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li></ul><details class="news-older"><summary>Earlier changes (6)</summary><ul><li><strong>2026-11-29.</strong> The page now has the same look as the other Richard Presents pages: the same menu, What&#x27;s new panel, section panels and footer. The page also no longer scrolls sideways on a phone.</li><li><strong>2026-11-21.</strong> Search now also finds the &quot;in cells&quot; and &quot;not sure&quot; tags and the note under GMST, and a search for a short word next to a longer one highlights the longer match.</li><li><strong>2026-11-20.</strong> The section on what to check in the console now says that the console opens with the ~ key on PC only.</li><li><strong>2026-11-16.</strong> The links from record types to their console commands were checked, and they all work.</li><li><strong>2026-11-09.</strong> A Clear button next to the search box empties it in one click, and groups with no matches are hidden while you search.</li><li><strong>2026-11-08.</strong> The GMST row now explains that Starfield.esm holds only part of the game settings, and it links to Starfield Game Settings.</li></ul></details></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-24.</strong> The page now matches the other Richard Presents pages: the line at the top always has the same order, the last panel is About this page, and the footer links to the place to report a mistake. Links to rows hidden by a search now work, and the filter box no longer disagrees with the list after Back.</li><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools.</li><li><strong>2026-12-05.</strong> You can now download the record types and field codes as JSON or CSV files for scripts and AI tools. The links are near the top of the page.</li></ul><details class="news-older"><summary>Earlier changes (7)</summary><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> The page now has the same look as the other Richard Presents pages: the same menu, What&#x27;s new panel, section panels and footer. The page also no longer scrolls sideways on a phone.</li><li><strong>2026-11-21.</strong> Search now also finds the &quot;in cells&quot; and &quot;not sure&quot; tags and the note under GMST, and a search for a short word next to a longer one highlights the longer match.</li><li><strong>2026-11-20.</strong> The section on what to check in the console now says that the console opens with the ~ key on PC only.</li><li><strong>2026-11-16.</strong> The links from record types to their console commands were checked, and they all work.</li><li><strong>2026-11-09.</strong> A Clear button next to the search box empties it in one click, and groups with no matches are hidden while you search.</li><li><strong>2026-11-08.</strong> The GMST row now explains that Starfield.esm holds only part of the game settings, and it links to Starfield Game Settings.</li></ul></details></section>
 
 <div class="lead"><div class="bar" role="search">
   <span class="qwrap"><input type="search" id="q" placeholder="Search codes, names, explanations, editor IDs (press / to focus)" aria-label="Search record types" autocomplete="off"><button type="button" class="qclear" id="qclear" aria-label="Clear the search box">Clear</button></span>
-  <label><input type="checkbox" id="unsure"> Only "not sure" types</label>
+  <label><input type="checkbox" id="unsure" autocomplete="off"> Only "not sure" types</label>
   <span class="count" id="count"></span>
 </div>
 <p class="lede" id="nomatch" hidden>No record types match. Try a shorter word, or clear the search.</p>
@@ -501,18 +501,6 @@
     </tbody>
   </table></div>
 </section>
-<section id="about" class="cat h190">
-  <h2>About this list</h2>
-  <ul>
-    <li>Counts and editor IDs were read from the Steam copy of <code>Starfield.esm</code> for Starfield 1.16.244.0 (file date 2026-06-12). Each sample is a real editor ID from that file.
-    Mods and the official add-on files (such as Shattered Space) add more records. The 6 types only the add-on files use are listed under
-    <a href="#addons">Only in add-ons</a>, counted from the add-on files of the same game version.</li>
-    <li>The names are the ones xEdit uses in its Starfield definitions. The explanations are ours, in plain words. Types marked <span class="tag unsure">not sure</span> are little documented;
-    treat those explanations as a best guess.</li>
-    <li>Categories are a rough sort to help you browse. Search finds a type anywhere.</li>
-    <li>A game update can add records or types; the list is regenerated after updates.</li>
-  </ul>
-</section>
 <section id="fields" class="cat h330">
   <h2>Codes that aren't record types</h2>
   <p>Inside each record, every piece of data is a <strong>field</strong> (also called a subrecord) with its own four-letter code. Field codes look just like record type codes,
@@ -606,18 +594,27 @@
     </tbody>
   </table></div>
   <p><strong>Why it matters when testing:</strong> when a bug report says "Sarah's outfit is wrong" or "the scope is missing", the record type tells you which record to look at in xEdit or a conflict checker. Otherwise you could end up comparing the wrong one.</p>
-</section></div>
+</section><section class="cat about h190" id="about"><h2>About this page</h2>
+  <ul>
+    <li>Counts and editor IDs were read from the Steam copy of <code>Starfield.esm</code> for Starfield 1.16.244.0 (file date 2026-06-12). Each sample is a real editor ID from that file.
+    Mods and the official add-on files (such as Shattered Space) add more records. The 6 types only the add-on files use are listed under
+    <a href="#addons">Only in add-ons</a>, counted from the add-on files of the same game version.</li>
+    <li>The names are the ones xEdit uses in its Starfield definitions. The explanations are ours, in plain words. Types marked <span class="tag unsure">not sure</span> are little documented;
+    treat those explanations as a best guess.</li>
+    <li>Categories are a rough sort to help you browse. Search finds a type anywhere.</li>
+    <li>A game update can add records or types; the list is regenerated after updates.</li>
+  </ul><p>The page code is under the MIT license. Starfield and its names, text and data belong to their owners.</p></section></div>
 
 
 <footer>
   <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
   <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
-  <p>The source is at <a href="https://github.com/taosecurity/starfield-record-types" target="_blank" rel="noopener">github.com/taosecurity/starfield-record-types</a>.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-record-types" target="_blank" rel="noopener">github.com/taosecurity/starfield-record-types</a>. Found a mistake? <a href="https://github.com/taosecurity/starfield-record-types/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
 </footer>
 </main>
 </div>
 <script src="assets/kit.fe2c1f35d0.js"></script>
-<script src="assets/rt.98cdcb08ba.js"></script>
+<script src="assets/rt.ed35474478.js"></script>
 <script src="assets/spy.4c040438c5.js"></script>
 <script src="assets/menu-toggle.649989d7c1.js"></script>
 </body>

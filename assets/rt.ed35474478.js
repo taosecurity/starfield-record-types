@@ -1,4 +1,5 @@
-/* Record Types: search, the "not sure" filter, folds. The menu highlight and menu button are the kit's (kit.js). */
+/* Record Types: search, the "not sure" filter, folds. The menu highlight and menu button are the house scripts the kit adds
+   (spy.js and menu-toggle.js). */
 (function () {
   var q = document.getElementById('q'), unsure = document.getElementById('unsure');
   var rows = [].slice.call(document.querySelectorAll('tr[data-hay]'));
@@ -38,6 +39,13 @@
     document.getElementById('count').textContent = total + (total === 1 ? ' type' : ' types');
     document.getElementById('nomatch').hidden = total > 0;
   }
+  // a link to a row the search or the filter hides: show every row first, so the link can reach it
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    var row = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (!row || !row.matches('tr[data-hay]') || !row.hidden) return;
+    q.value = ''; unsure.checked = false; render();
+  });
   q.addEventListener('input', render);
   unsure.addEventListener('change', render);
   document.getElementById('qclear').addEventListener('click', function () {
