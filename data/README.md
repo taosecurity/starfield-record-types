@@ -66,4 +66,4 @@ Only record type codes, names, counts and example Editor IDs are included. No ga
 
 ## License
 
-The data is released under the MIT License. The full text is in the LICENSE file at https://github.com/taosecurity/starfield-record-types/blob/main/LICENSE.
+The page code is under the MIT License; the full text is in the LICENSE file at https://github.com/taosecurity/starfield-record-types/blob/main/LICENSE. Starfield and its names, text and data belong to their owners.
